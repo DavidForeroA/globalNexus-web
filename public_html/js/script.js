@@ -407,100 +407,79 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // ==========================================
-  // FORMULARIO DE CORREO EMPRESARIAL
-  // REDACCIÓN MEDIANTE GMAIL
+ // ==========================================
+  // FORMULARIO DE CORREO EMPRESARIAL (WEB3FORMS)
   // ==========================================
 
   const emailForm = document.querySelector('#emailContactForm');
   const emailStatus = document.querySelector('#emailFormStatus');
+  const emailSuccess = document.querySelector('#emailSuccessMessage');
+  const emailResetBtn = document.querySelector('#emailResetButton');
 
   if (emailForm) {
-
-    // Mostrar mensajes de estado
+    const submitBtn = emailForm.querySelector('.email-submit-button');
+    const submitText = emailForm.querySelector('.email-submit-text');
 
     function showEmailStatus(message, type) {
-
       if (!emailStatus) return;
-
       emailStatus.textContent = message;
       emailStatus.className = `email-form-status ${type}`;
       emailStatus.hidden = false;
-
     }
 
-    // Preparar correo mediante Gmail
-
-    emailForm.addEventListener('submit', (event) => {
-
+    emailForm.addEventListener('submit', async (event) => {
       event.preventDefault();
-
-      // Validación nativa de los campos
 
       if (!emailForm.reportValidity()) {
         return;
       }
 
-      // Obtener los datos del formulario
+      if (emailStatus) emailStatus.hidden = true;
+      if (submitBtn) submitBtn.disabled = true;
+      if (submitText) submitText.textContent = 'Enviando...';
 
       const formData = new FormData(emailForm);
 
-      const name = formData.get('name') || '';
-      const company = formData.get('company') || '';
-      const email = formData.get('email') || '';
-      const phone = formData.get('phone') || '';
-      const service = formData.get('service') || '';
-      const message = formData.get('message') || '';
+      try {
+        const response = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          body: formData
+        });
 
-      // Asunto del correo
+        const data = await response.json();
 
-      const subject = 'Nueva consulta desde Global Nexus Duo';
-
-      // Contenido del correo
-
-      const emailMessage = [
-        'Nueva consulta recibida desde la página web de Global Nexus Duo.',
-        '',
-        'DATOS DEL CONTACTO',
-        '------------------------------',
-        `Nombre: ${name}`,
-        `Empresa: ${company || 'No especificada'}`,
-        `Correo electrónico: ${email}`,
-        `Celular: ${phone}`,
-        `Servicio de interés: ${service}`,
-        '',
-        'MENSAJE',
-        '------------------------------',
-        message,
-        '',
-        'Autorización de tratamiento de datos: Aceptada mediante el formulario web.'
-      ].join('\n');
-
-      // Construir enlace de redacción de Gmail
-
-      const gmailURL =
-        'https://mail.google.com/mail/?view=cm&fs=1' +
-        '&to=' + encodeURIComponent('Operaciongnexus@gmail.com') +
-        '&su=' + encodeURIComponent(subject) +
-        '&body=' + encodeURIComponent(emailMessage);
-
-      // Abrir Gmail en una pestaña nueva
-
-      const gmailWindow = window.open(gmailURL, '_blank');
-
-      if (gmailWindow) {
-        gmailWindow.opener = null;
+        if (data.success) {
+          emailForm.reset();
+          if (emailSuccess) {
+            emailForm.hidden = true;
+            emailSuccess.hidden = false;
+          } else {
+            showEmailStatus('¡Tu consulta fue enviada correctamente!', 'success');
+          }
+        } else {
+          showEmailStatus(
+            'No se pudo enviar tu consulta. Por favor intenta nuevamente.',
+            'error'
+          );
+        }
+      } catch (error) {
+        showEmailStatus(
+          'Error de conexión. Verifica tu internet e intenta nuevamente.',
+          'error'
+        );
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+        if (submitText) submitText.textContent = 'Enviar consulta';
       }
-
-      // Informar al visitante
-
-      showEmailStatus(
-        'Se ha abierto Gmail con tu consulta preparada. Revisa los datos y pulsa "Enviar" en Gmail para completar el envío.',
-        'success'
-      );
-
     });
 
+    if (emailResetBtn && emailSuccess) {
+      emailResetBtn.addEventListener('click', () => {
+        emailSuccess.hidden = true;
+        emailForm.hidden = false;
+        if (emailStatus) emailStatus.hidden = true;
+      });
+    }
   }
 
 });
