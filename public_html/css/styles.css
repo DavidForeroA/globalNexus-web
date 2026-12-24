@@ -1,0 +1,3201 @@
+
+/* =========================================================
+   GLOBAL NEXUS DUO
+   HOJA DE ESTILOS PRINCIPAL
+   =========================================================
+
+   Estructura:
+   01. Fuente y variables globales
+   02. Configuración general
+   03. Encabezado y navegación
+   04. Panel principal / Hero
+   05. Modelo de trabajo
+   06. Servicios
+   07. Por qué elegirnos
+   08. Información empresarial
+   09. Pie de página
+   10. Botón flotante de WhatsApp
+   11. Mensajes temporales
+   12. Animaciones
+   13. Responsive: pantallas grandes
+   14. Responsive: tablet
+   15. Responsive: móviles
+   16. Accesibilidad
+
+   Se conserva la línea visual del CSS original.
+========================================================= */
+
+
+/* =========================================================
+   01. FUENTE TIPOGRÁFICA
+========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+
+/* =========================================================
+   02. VARIABLES GLOBALES Y PALETA CORPORATIVA
+========================================================= */
+
+:root {
+    --navy: #08366b;
+    --blue: #167ac0;
+    --sky: #8bd2ff;
+    --pale: #edf6ff;
+
+    --text: #163e70;
+    --muted: #58718e;
+
+    --white: #fff;
+
+    --whatsapp: #25D366;
+    --whatsapp-dark: #128C7E;
+
+    --shadow: 0 14px 35px rgba(13,55,99,.13);
+
+    --border: #e3edf7;
+
+    --section-space: 48px;
+
+    --container-width: 1180px;
+}
+
+
+/* =========================================================
+   CONFIGURACIÓN GENERAL
+========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+}
+
+body {
+    margin: 0;
+    font-family: Inter, Arial, sans-serif;
+    color: var(--text);
+    background: #fff;
+    line-height: 1.55;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+img {
+    max-width: 100%;
+}
+
+.container {
+    width: min(var(--container-width), calc(100% - 48px));
+    margin-inline: auto;
+}
+
+
+/* =========================================================
+   03. ENCABEZADO Y BARRA DE NAVEGACIÓN
+========================================================= */
+
+
+/* Franja superior */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    background: rgba(255,255,255,.97);
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    box-shadow: 0 3px 18px rgba(11,47,86,.07);
+}
+
+
+/* Fila principal de navegación */
+
+.nav-wrap {
+    width: min(1300px, calc(100% - 48px));
+
+    height: 72px;
+    min-height: 72px;
+
+    margin: auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 26px;
+}
+
+
+/* Área del logo */
+
+.brand {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    flex: 0 0 390px;
+
+    height: 72px;
+
+    min-width: 0;
+    max-width: 390px;
+}
+
+
+/* Imagen del logo */
+
+.brand img {
+    position: absolute;
+
+    left: 0;
+    top: 50%;
+
+    display: block;
+
+    width: 100%;
+
+    max-height: 170px;
+    height: auto;
+
+    object-fit: contain;
+    object-position: left center;
+
+    transform: translateY(-50%);
+
+    z-index: 2;
+}
+
+
+/* Navegación principal */
+
+.main-nav {
+    display: flex;
+    align-items: center;
+
+    gap: clamp(15px, 2.6vw, 38px);
+}
+
+
+/* Enlaces del menú */
+
+.nav-link {
+    border: 0;
+    background: transparent;
+
+    color: #143d6e;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    white-space: nowrap;
+
+    padding: 24px 0;
+
+    cursor: pointer;
+
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    line-height: 1.4;
+}
+
+
+/* Línea decorativa de los enlaces */
+
+.nav-link::after {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    right: 100%;
+    bottom: 16px;
+
+    height: 2px;
+
+    background: var(--blue);
+
+    transition: right .22s;
+}
+
+
+/* Estado activo y hover */
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    right: 0;
+}
+
+
+/* Contenedor del desplegable */
+
+.nav-item {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+}
+
+
+/* Botón específico de servicios */
+
+.dropdown-toggle {
+    appearance: none;
+    -webkit-appearance: none;
+
+    border: 0;
+    outline: none;
+
+    background: transparent;
+
+    color: #143d6e;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    line-height: 1.4;
+
+    padding: 24px 0;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 4px;
+
+    cursor: pointer;
+}
+
+
+/* Flecha del desplegable */
+
+.chevron {
+    font-size: 17px;
+    line-height: 1;
+
+    margin-left: 2px;
+
+    transition: transform .2s;
+}
+
+
+/* Rotación de la flecha */
+
+.has-dropdown:hover .chevron,
+.has-dropdown.open .chevron {
+    transform: rotate(180deg);
+}
+
+
+/* Menú desplegable */
+
+.dropdown-menu {
+    position: absolute;
+
+    top: calc(100% - 7px);
+
+    left: 0;
+
+    min-width: 215px;
+
+    padding: 9px;
+
+    background: #fff;
+
+    border: 1px solid #e6eef7;
+    border-radius: 12px;
+
+    box-shadow: var(--shadow);
+
+    opacity: 0;
+    visibility: hidden;
+
+    transform: translateY(8px);
+
+    transition:
+        opacity .18s,
+        transform .18s,
+        visibility .18s;
+
+    z-index: 1100;
+}
+
+
+/* Mostrar desplegable */
+
+.has-dropdown:hover .dropdown-menu,
+.has-dropdown:focus-within .dropdown-menu,
+.has-dropdown.open .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+
+    transform: translateY(0);
+}
+
+
+/* Opciones del desplegable */
+
+.dropdown-menu a {
+    display: block;
+
+    padding: 10px 12px;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    color: var(--text);
+
+    border-radius: 7px;
+
+    transition:
+        background .2s,
+        color .2s;
+}
+
+
+/* Hover de opciones */
+
+.dropdown-menu a:hover {
+    background: #eef6ff;
+    color: var(--blue);
+}
+
+
+/* Botón de contacto */
+
+.nav-contact {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+
+    padding: 12px 20px;
+
+    border-radius: 999px;
+
+    background: #0b3b70;
+
+    color: white;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    white-space: nowrap;
+
+    transition:
+        transform .2s,
+        background .2s;
+}
+
+
+/* Símbolo del botón */
+
+.nav-contact::before {
+    content: "◉";
+
+    font-size: 17px;
+    line-height: 1;
+}
+
+
+/* Hover del botón */
+
+.nav-contact:hover {
+    background: #15558e;
+    transform: translateY(-1px);
+}
+
+
+/* Botón hamburguesa */
+
+.menu-toggle {
+    display: none;
+
+    border: 0;
+    background: transparent;
+
+    padding: 8px;
+
+    cursor: pointer;
+}
+
+
+/* Líneas del menú hamburguesa */
+
+.menu-toggle span {
+    display: block;
+
+    width: 24px;
+    height: 2px;
+
+    margin: 5px;
+
+    background: var(--navy);
+
+    transition:
+        transform .2s,
+        opacity .2s;
+}
+
+
+/* =========================================================
+   04. PANEL PRINCIPAL / HERO
+========================================================= */
+
+
+/* Contenedor general del hero */
+
+.hero {
+    position: relative;
+
+    min-height: 410px;
+
+    display: flex;
+    align-items: center;
+
+    overflow: hidden;
+
+    background: #0b3965;
+
+    color: white;
+
+    isolation: isolate;
+}
+
+
+/* Contenedor de imágenes del carrusel */
+
+.hero-photo {
+    position: absolute;
+
+    inset: 0;
+
+    z-index: -3;
+
+    overflow: hidden;
+
+    background: #0b3965;
+}
+
+
+/* Cada imagen del carrusel */
+
+.hero-slide {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background-size: cover;
+    background-position: center 54%;
+    background-repeat: no-repeat;
+
+    opacity: 0;
+
+    transform: scale(1.015);
+
+    transition:
+        opacity 1s ease,
+        transform 5s ease;
+
+    pointer-events: none;
+}
+
+
+/* Imagen activa */
+
+.hero-slide.active {
+    opacity: 1;
+
+    transform: scale(1);
+
+    z-index: 1;
+}
+
+
+/* Capa oscura para mejorar la lectura */
+
+.hero-shade {
+    position: absolute;
+
+    inset: 0;
+
+    z-index: -2;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(4,35,68,.97) 0%,
+            rgba(6,55,99,.87) 34%,
+            rgba(8,54,93,.53) 66%,
+            rgba(8,54,93,.25) 100%
+        );
+
+    pointer-events: none;
+}
+
+
+/* Contenido del hero */
+
+.hero-content {
+    padding-top: 55px;
+    padding-bottom: 62px;
+
+    position: relative;
+
+    z-index: 1;
+}
+
+
+/* Etiquetas pequeñas */
+
+.eyebrow {
+    margin: 0 0 10px;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: .24em;
+
+    color: var(--blue);
+}
+
+
+/* Etiqueta del hero */
+
+.hero-eyebrow {
+    color: #a7dcff;
+
+    margin-bottom: 12px;
+}
+
+
+/* Título principal */
+
+.hero h1 {
+    max-width: 590px;
+
+    margin: 0;
+
+    font-size: clamp(34px, 4.1vw, 57px);
+
+    line-height: 1.08;
+
+    letter-spacing: -.045em;
+
+    font-weight: 800;
+}
+
+
+/* Segunda parte del título */
+
+.hero h1 span {
+    display: block;
+
+    color: #8fd7ff;
+}
+
+
+/* Descripción del hero */
+
+.hero-copy {
+    max-width: 480px;
+
+    margin: 20px 0 24px;
+
+    font-size: 15px;
+
+    line-height: 1.7;
+
+    color: #f3f8ff;
+}
+
+
+/* Botón principal del hero */
+
+.primary-cta {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 22px;
+
+    padding: 12px 21px;
+
+    border: 1px solid rgba(255,255,255,.85);
+
+    border-radius: 999px;
+
+    color: #fff;
+
+    font-weight: 600;
+    font-size: 13px;
+
+    transition:
+        background .2s,
+        transform .2s,
+        color .2s;
+}
+
+
+/* Flecha del botón */
+
+.primary-cta span {
+    font-size: 20px;
+    line-height: 1;
+}
+
+
+/* Hover del botón */
+
+.primary-cta:hover {
+    background: #fff;
+
+    color: var(--navy);
+
+    transform: translateY(-2px);
+}
+
+
+/* Indicadores del carrusel */
+
+.hero-indicators {
+    position: absolute;
+
+    bottom: 18px;
+
+    left: max(24px, calc((100% - 1180px) / 2));
+
+    display: flex;
+    align-items: center;
+
+    gap: 7px;
+
+    z-index: 5;
+}
+
+
+/* Botones indicadores */
+
+.hero-indicators button {
+    appearance: none;
+
+    width: 24px;
+    height: 5px;
+
+    padding: 0;
+
+    border: 0;
+    border-radius: 10px;
+
+    background: rgba(255,255,255,.48);
+
+    cursor: pointer;
+
+    transition:
+        width .25s,
+        background .25s;
+}
+
+
+/* Indicador activo */
+
+.hero-indicators button.selected {
+    width: 32px;
+
+    background: #fff;
+}
+
+
+/* Hover de indicadores */
+
+.hero-indicators button:hover {
+    background: #fff;
+}
+
+
+/* =========================================================
+   05. MODELO DE TRABAJO
+========================================================= */
+
+
+/* Espaciado de secciones */
+
+.section-pad {
+    padding: 42px 0 40px;
+}
+
+
+/* Fondo de la sección */
+
+.work-section {
+    background: #fff;
+}
+
+
+/* Encabezado compartido de las secciones */
+
+.section-heading {
+    display: grid;
+
+    grid-template-columns: 1.1fr .9fr;
+
+    gap: 48px;
+
+    align-items: center;
+
+    margin-bottom: 32px;
+}
+
+
+/* Títulos principales de sección */
+
+.section-heading h2,
+.about-copy h2 {
+    margin: 0;
+
+    color: var(--navy);
+
+    font-size: clamp(25px, 3vw, 36px);
+
+    line-height: 1.16;
+
+    letter-spacing: -.035em;
+}
+
+
+/* Texto complementario */
+
+.heading-copy {
+    border-left: 1px solid #e3edf7;
+
+    padding-left: 28px;
+
+    margin: 0;
+
+    color: var(--muted);
+
+    font-size: 13px;
+
+    line-height: 1.8;
+
+    max-width: 450px;
+}
+
+
+/* Cuadrícula de los cuatro pasos */
+
+.process-grid {
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 25px;
+
+    align-items: stretch;
+}
+
+
+/* Tarjeta individual */
+
+.process-card {
+    text-align: center;
+
+    padding: 18px 13px 20px;
+
+    min-width: 0;
+
+    border-radius: 12px;
+
+    background: #fff;
+
+    border: 1px solid #edf3fa;
+
+    transition:
+        transform .25s,
+        box-shadow .25s,
+        border-color .25s;
+}
+
+
+/* Hover de tarjeta */
+
+.process-card:hover {
+    transform: translateY(-4px);
+
+    box-shadow: 0 10px 26px rgba(13,55,99,.09);
+
+    border-color: #dcecff;
+}
+
+
+/* Contenedor del icono */
+
+.process-icon {
+    width: 72px;
+    height: 72px;
+
+    margin: 0 auto 15px;
+
+    border-radius: 50%;
+
+    background: #e8f4ff;
+
+    display: grid;
+    place-items: center;
+
+    transition:
+        transform .25s,
+        background .25s;
+}
+
+
+/* Iconos SVG */
+
+.process-icon svg {
+    width: 39px;
+    height: 39px;
+
+    fill: none;
+
+    stroke: #1054a0;
+
+    stroke-width: 1.8;
+
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+
+/* Animación del icono */
+
+.process-card:hover .process-icon {
+    transform: translateY(-4px);
+
+    background: #d8edff;
+}
+
+
+/* Títulos de cada paso */
+
+.process-card h3 {
+    font-size: 13px;
+
+    margin: 0 0 8px;
+
+    color: #0b3c73;
+
+    line-height: 1.45;
+}
+
+
+/* Números de cada paso */
+
+.process-card h3 span {
+    color: #54b8ff;
+
+    margin-right: 5px;
+}
+
+
+/* Descripción de los pasos */
+
+.process-card p {
+    margin: 0 auto;
+
+    max-width: 220px;
+
+    font-size: 12px;
+
+    color: var(--muted);
+
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   06. SERVICIOS
+========================================================= */
+
+
+/* Fondo de servicios */
+
+.services-section {
+    background: #f5f9fe;
+
+    border-top: 1px solid #edf3f9;
+    border-bottom: 1px solid #edf3f9;
+}
+
+
+/* Cuadrícula de servicios */
+
+.services-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 24px;
+}
+
+
+/* Tarjeta de servicio */
+
+.service-card {
+    display: grid;
+
+    grid-template-columns: .9fr 1.1fr;
+
+    min-width: 0;
+
+    min-height: 205px;
+
+    background: #fff;
+
+    border: 1px solid #e8eff7;
+
+    border-radius: 12px;
+
+    overflow: hidden;
+
+    box-shadow: 0 5px 18px rgba(13,55,99,.045);
+
+    transition:
+        transform .25s,
+        box-shadow .25s,
+        border-color .25s;
+}
+
+
+/* Hover de tarjeta */
+
+.service-card:hover {
+    transform: translateY(-4px);
+
+    box-shadow: 0 12px 28px rgba(13,55,99,.10);
+
+    border-color: #d5e7f8;
+}
+
+
+/* Área visual de cada servicio */
+
+.service-image {
+    min-height: 205px;
+
+    background-color: #dceaf6;
+
+    background-size: cover;
+    background-position: center;
+
+    position: relative;
+}
+
+
+/* Capa suave sobre imágenes */
+
+.service-image::after {
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background: linear-gradient(
+        90deg,
+        rgba(5,43,78,.04),
+        rgba(5,43,78,.12)
+    );
+}
+
+
+/* Imagen marítima */
+
+.maritime-image {
+    background-image: url('../img/hero-comercio.webp');
+
+    background-position: center;
+}
+
+
+/* Imagen aérea */
+
+.air-image {
+    background-image: url('../img/hero-aereo.webp');
+
+    background-position: center;
+}
+
+
+/* Imagen terrestre */
+
+.land-image {
+    background-image: url('../img/hero-transporte.webp');
+
+    background-position: center;
+}
+
+
+/* Imagen aduanera */
+
+.customs-image {
+    background-image: url('../img/aduana.webp');
+
+    background-position: center;
+}
+
+
+/* Contenido de la tarjeta */
+
+.service-content {
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    padding: 23px 22px;
+
+    min-width: 0;
+}
+
+
+/* Numeración de servicio */
+
+.service-number {
+    margin: 0 0 9px;
+
+    color: var(--blue);
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    letter-spacing: .15em;
+}
+
+
+/* Título del servicio */
+
+.service-content h3 {
+    margin: 0 0 10px;
+
+    color: var(--navy);
+
+    font-size: 17px;
+
+    line-height: 1.3;
+
+    font-weight: 700;
+}
+
+
+/* Descripción del servicio */
+
+.service-content p:not(.service-number) {
+    margin: 0;
+
+    color: var(--muted);
+
+    font-size: 12px;
+
+    line-height: 1.75;
+}
+
+
+/* =========================================================
+   07. POR QUÉ ELEGIRNOS
+========================================================= */
+
+
+/* Fondo de la sección */
+
+.why-section {
+    background: #fff;
+}
+
+
+/* Cuadrícula de diferenciadores */
+
+.values-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 23px;
+
+    margin-top: 8px;
+}
+
+
+/* Tarjeta de diferenciador */
+
+.value-card {
+    padding: 25px 23px 27px;
+
+    background: #f7faff;
+
+    border: 1px solid #e8f0f8;
+
+    border-radius: 12px;
+
+    text-align: left;
+
+    transition:
+        transform .25s,
+        box-shadow .25s,
+        background .25s;
+}
+
+
+/* Hover */
+
+.value-card:hover {
+    transform: translateY(-4px);
+
+    background: #fff;
+
+    box-shadow: 0 10px 28px rgba(13,55,99,.09);
+}
+
+
+/* Icono de diferenciador */
+
+.value-icon {
+    width: 58px;
+    height: 58px;
+
+    margin-bottom: 17px;
+
+    border-radius: 50%;
+
+    display: grid;
+    place-items: center;
+
+    background: #e4f2ff;
+}
+
+
+/* SVG del icono */
+
+.value-icon svg {
+    width: 31px;
+    height: 31px;
+
+    fill: none;
+
+    stroke: #1054a0;
+
+    stroke-width: 1.8;
+
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+
+/* Título */
+
+.value-card h3 {
+    margin: 0 0 10px;
+
+    color: var(--navy);
+
+    font-size: 17px;
+
+    line-height: 1.35;
+}
+
+
+/* Descripción */
+
+.value-card p {
+    margin: 0;
+
+    color: var(--muted);
+
+    font-size: 12px;
+
+    line-height: 1.8;
+}
+
+
+/* Bloques de propuesta de valor */
+
+.value-detail-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 24px;
+
+    margin-top: 28px;
+}
+
+
+/* Tarjeta de propuesta */
+
+.value-detail {
+    padding: 25px 28px;
+
+    border-left: 3px solid var(--blue);
+
+    background: #f3f8fe;
+
+    border-radius: 0 10px 10px 0;
+}
+
+
+/* Etiqueta */
+
+.value-detail .eyebrow {
+    margin-bottom: 9px;
+
+    font-size: 10px;
+}
+
+
+/* Título */
+
+.value-detail h3 {
+    margin: 0 0 10px;
+
+    color: var(--navy);
+
+    font-size: 17px;
+
+    line-height: 1.4;
+}
+
+
+/* Texto */
+
+.value-detail p:not(.eyebrow) {
+    margin: 0;
+
+    color: var(--muted);
+
+    font-size: 12px;
+
+    line-height: 1.8;
+}
+
+
+/* =========================================================
+   08. INFORMACIÓN EMPRESARIAL
+========================================================= */
+
+
+/* Fondo de la sección */
+
+.information-section {
+    background: linear-gradient(
+        120deg,
+        #f2f8ff,
+        #eaf4ff
+    );
+
+    padding-top: 48px;
+    padding-bottom: 50px;
+}
+
+
+/* Distribución de imagen y texto */
+
+.about-grid {
+    display: grid;
+
+    grid-template-columns: .85fr 1.35fr;
+
+    align-items: center;
+
+    gap: 38px;
+}
+
+
+/* Marco de imagen */
+
+.about-photo-wrap {
+    overflow: hidden;
+
+    border-radius: 11px;
+
+    box-shadow: 0 8px 25px rgba(17,66,112,.1);
+}
+
+
+/* Imagen */
+
+.about-photo {
+    display: block;
+
+    width: 100%;
+
+    aspect-ratio: 2.05 / 1;
+
+    object-fit: cover;
+
+    transition: transform .5s;
+}
+
+
+/* Hover */
+
+.about-photo-wrap:hover .about-photo {
+    transform: scale(1.035);
+}
+
+
+/* Título de presentación */
+
+.about-copy h2 {
+    font-size: clamp(25px, 2.8vw, 34px);
+
+    margin-bottom: 12px;
+}
+
+
+/* Texto de presentación */
+
+.about-copy p:not(.eyebrow) {
+    font-size: 13px;
+
+    color: var(--muted);
+
+    line-height: 1.8;
+
+    margin: 0;
+}
+
+
+/* Énfasis */
+
+.about-copy strong {
+    color: var(--text);
+}
+
+
+/* Cuadrícula de misión y visión */
+
+.corporate-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 24px;
+
+    margin-top: 38px;
+}
+
+
+/* Tarjetas corporativas */
+
+.corporate-card {
+    padding: 27px 28px;
+
+    background: #fff;
+
+    border: 1px solid #e3edf7;
+
+    border-radius: 11px;
+
+    box-shadow: 0 5px 18px rgba(13,55,99,.04);
+
+    transition:
+        transform .25s,
+        box-shadow .25s;
+}
+
+
+/* Hover */
+
+.corporate-card:hover {
+    transform: translateY(-3px);
+
+    box-shadow: 0 10px 25px rgba(13,55,99,.08);
+}
+
+
+/* Etiqueta corporativa */
+
+.corporate-card .eyebrow {
+    margin-bottom: 9px;
+
+    font-size: 10px;
+}
+
+
+/* Título misión / visión */
+
+.corporate-card h3 {
+    margin: 0 0 12px;
+
+    color: var(--navy);
+
+    font-size: 20px;
+
+    line-height: 1.3;
+}
+
+
+/* Texto misión / visión */
+
+.corporate-card p:not(.eyebrow) {
+    margin: 0;
+
+    color: var(--muted);
+
+    font-size: 12px;
+
+    line-height: 1.85;
+}
+
+
+/* =========================================================
+   09. PIE DE PÁGINA
+========================================================= */
+
+
+/* Fondo */
+
+.site-footer {
+    background: #082e59;
+
+    color: #dbeaff;
+
+    padding: 35px 0 18px;
+}
+
+
+/* Distribución principal */
+
+.footer-main {
+    display: grid;
+
+    grid-template-columns: 1.2fr .8fr .8fr;
+
+    gap: 45px;
+
+    padding-bottom: 27px;
+}
+
+
+/* Columna de marca */
+
+.footer-brand-column {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 8px;
+}
+
+
+/* Nombre de empresa */
+
+.footer-brand {
+    display: inline-block;
+
+    font-size: 17px;
+
+    letter-spacing: .08em;
+
+    font-weight: 800;
+
+    color: #fff;
+}
+
+
+/* Descriptor */
+
+.footer-brand-column p {
+    margin: 0;
+
+    color: #b9d2ec;
+
+    font-size: 11px;
+
+    letter-spacing: .12em;
+
+    text-transform: uppercase;
+}
+
+
+/* Columnas de enlaces */
+
+.footer-column {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 9px;
+}
+
+
+/* Títulos de columnas */
+
+.footer-column h3 {
+    margin: 0 0 7px;
+
+    color: #fff;
+
+    font-size: 13px;
+
+    font-weight: 700;
+}
+
+
+/* Enlaces */
+
+.footer-column a {
+    color: #c9def2;
+
+    font-size: 12px;
+
+    line-height: 1.5;
+
+    transition: color .2s;
+}
+
+
+/* Hover */
+
+.footer-column a:hover {
+    color: #8fd7ff;
+}
+
+
+/* Texto del correo pendiente */
+
+.footer-email {
+    margin: 0;
+
+    color: #c9def2;
+
+    font-size: 12px;
+
+    line-height: 1.5;
+}
+
+
+/* Franja inferior */
+
+.footer-bottom {
+    padding-top: 16px;
+
+    border-top: 1px solid rgba(255,255,255,.15);
+}
+
+
+/* Copyright */
+
+.footer-bottom p {
+    margin: 0;
+
+    color: #b9d2ec;
+
+    font-size: 11px;
+
+    text-align: center;
+}
+
+
+/* =========================================================
+   10. BOTÓN FLOTANTE DE WHATSAPP
+========================================================= */
+
+
+/* Contenedor flotante */
+
+.whatsapp-float {
+    position: fixed;
+
+    z-index: 900;
+
+    right: 24px;
+    bottom: 24px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+
+    padding: 13px 19px;
+
+    background: var(--whatsapp);
+
+    color: #fff;
+
+    border-radius: 999px;
+
+    box-shadow: 0 9px 26px rgba(37,211,102,.32);
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    transition:
+        transform .2s,
+        box-shadow .2s,
+        background .2s;
+}
+
+
+/* Icono de WhatsApp */
+
+.whatsapp-float svg {
+    display: block;
+
+    width: 24px;
+    height: 24px;
+
+    flex: 0 0 24px;
+
+    fill: none;
+
+    stroke: #fff;
+
+    stroke-width: 1.7;
+
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+
+/* Hover */
+
+.whatsapp-float:hover {
+    background: #1fbd5b;
+
+    transform: translateY(-3px);
+
+    box-shadow: 0 12px 30px rgba(37,211,102,.4);
+}
+
+
+/* =========================================================
+   11. MENSAJE TEMPORAL / TOAST
+========================================================= */
+
+
+/* Contenedor del mensaje */
+
+.toast {
+    position: fixed;
+
+    z-index: 1200;
+
+    left: 50%;
+    bottom: 24px;
+
+    transform: translate(-50%, 15px);
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    background: #103b6b;
+
+    color: #fff;
+
+    padding: 12px 18px;
+
+    border-radius: 10px;
+
+    font-size: 13px;
+
+    box-shadow: var(--shadow);
+
+    transition:
+        opacity .2s,
+        transform .2s;
+}
+
+
+/* Estado visible */
+
+.toast.show {
+    opacity: 1;
+
+    transform: translate(-50%, 0);
+}
+
+
+/* =========================================================
+   12. ANIMACIONES Y TRANSICIONES
+========================================================= */
+
+
+/* Aparición de las tarjetas */
+
+.process-card,
+.service-card,
+.value-card,
+.corporate-card {
+    will-change: transform;
+}
+
+
+/* Enlaces con transición */
+
+.main-nav a,
+.footer-column a {
+    transition: color .2s;
+}
+
+
+/* =========================================================
+   13. RESPONSIVE: PANTALLAS MUY GRANDES
+   1500 PX O MÁS
+========================================================= */
+
+@media (min-width: 1500px) {
+
+    .hero {
+        min-height: 450px;
+    }
+
+    .hero-content {
+        padding-top: 65px;
+        padding-bottom: 70px;
+    }
+
+    .services-grid {
+        gap: 28px;
+    }
+
+}
+
+
+/* =========================================================
+   14. RESPONSIVE: TABLET Y PORTÁTILES PEQUEÑOS
+   HASTA 1100 PX
+========================================================= */
+
+@media (max-width: 1100px) {
+
+    .nav-wrap {
+        gap: 18px;
+    }
+
+    .brand {
+        flex: 0 0 300px;
+
+        max-width: 300px;
+    }
+
+    .main-nav {
+        gap: 17px;
+    }
+
+    .nav-link,
+    .dropdown-toggle {
+        font-size: 12px;
+    }
+
+    .nav-contact {
+        padding: 11px 14px;
+
+        font-size: 12px;
+    }
+
+    .section-heading {
+        gap: 30px;
+    }
+
+    .about-grid {
+        gap: 28px;
+    }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE: TABLET
+   HASTA 900 PX
+========================================================= */
+
+@media (max-width: 900px) {
+
+    .nav-wrap {
+        width: calc(100% - 32px);
+
+        height: 68px;
+        min-height: 68px;
+    }
+
+    .brand {
+        flex: 0 0 270px;
+
+        height: 68px;
+
+        min-width: 0;
+        max-width: 270px;
+    }
+
+    .main-nav {
+        gap: 13px;
+    }
+
+    .nav-link,
+    .dropdown-toggle {
+        font-size: 11px;
+    }
+
+    .nav-contact {
+        padding: 10px 12px;
+
+        font-size: 11px;
+    }
+
+    .hero {
+        min-height: 390px;
+    }
+
+    .hero-slide {
+        background-position: 57% center;
+    }
+
+    .hero-shade {
+        background:
+            linear-gradient(
+                90deg,
+                rgba(4,35,68,.97) 0%,
+                rgba(6,55,99,.90) 43%,
+                rgba(8,54,93,.53) 75%,
+                rgba(8,54,93,.28) 100%
+            );
+    }
+
+    .section-heading {
+        gap: 25px;
+    }
+
+    .process-grid {
+        gap: 12px;
+    }
+
+    .process-card {
+        padding: 17px 9px;
+    }
+
+    .process-card h3 {
+        font-size: 12px;
+    }
+
+    .service-card {
+        grid-template-columns: .85fr 1.15fr;
+    }
+
+    .service-content {
+        padding: 19px 17px;
+    }
+
+    .service-content h3 {
+        font-size: 15px;
+    }
+
+    .values-grid {
+        gap: 16px;
+    }
+
+    .value-card {
+        padding: 22px 18px;
+    }
+
+    .about-grid {
+        gap: 25px;
+    }
+
+    .footer-main {
+        gap: 28px;
+    }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE: TABLET ESTRECHA
+   HASTA 760 PX
+========================================================= */
+
+@media (max-width: 760px) {
+
+    .nav-wrap {
+        gap: 12px;
+    }
+
+    .brand {
+        flex: 0 0 220px;
+
+        max-width: 220px;
+    }
+
+    .main-nav {
+        gap: 10px;
+    }
+
+    .nav-link,
+    .dropdown-toggle {
+        font-size: 10px;
+    }
+
+    .nav-contact {
+        padding: 9px 10px;
+
+        font-size: 10px;
+    }
+
+    .section-heading {
+        grid-template-columns: 1fr;
+
+        gap: 13px;
+
+        margin-bottom: 27px;
+    }
+
+    .heading-copy {
+        border-left: 0;
+
+        padding-left: 0;
+
+        max-width: 620px;
+    }
+
+    .process-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        gap: 18px;
+    }
+
+    .service-card {
+        grid-template-columns: 1fr;
+    }
+
+    .service-image {
+        min-height: 160px;
+    }
+
+    .service-content {
+        padding: 19px;
+    }
+
+    .footer-main {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .footer-brand-column {
+        grid-column: 1 / -1;
+    }
+
+}
+
+
+/* =========================================================
+   15. RESPONSIVE: MÓVILES
+   HASTA 700 PX
+========================================================= */
+
+@media (max-width: 700px) {
+
+    /* ---------------------------------------------
+       NAVEGACIÓN MÓVIL
+    --------------------------------------------- */
+
+    html {
+        scroll-padding-top: 70px;
+    }
+
+    .nav-wrap {
+        width: calc(100% - 32px);
+
+        height: 66px;
+        min-height: 66px;
+    }
+
+    .brand {
+        position: static;
+
+        display: flex;
+
+        align-items: center;
+
+        flex: 0 1 225px;
+
+        min-width: 0;
+
+        width: 225px;
+
+        max-width: calc(100% - 58px);
+
+        height: 56px;
+    }
+
+    .brand img {
+        position: static;
+
+        width: 100%;
+
+        max-height: 56px;
+
+        transform: none;
+    }
+
+    .menu-toggle {
+        display: block;
+
+        margin-left: auto;
+
+        flex: 0 0 auto;
+    }
+
+    .main-nav {
+        display: none;
+
+        position: absolute;
+
+        top: 100%;
+
+        left: 0;
+        right: 0;
+
+        background: #fff;
+
+        padding: 8px 20px 18px;
+
+        box-shadow: 0 12px 20px rgba(11,47,86,.1);
+
+        align-items: stretch;
+
+        gap: 0;
+
+        flex-direction: column;
+    }
+
+    .main-nav.open {
+        display: flex;
+    }
+
+    .nav-link {
+        display: flex;
+
+        width: 100%;
+
+        justify-content: flex-start;
+
+        text-align: left;
+
+        padding: 12px 4px;
+
+        font-size: 14px;
+    }
+
+    .nav-link::after {
+        bottom: 5px;
+
+        right: 100%;
+    }
+
+    .nav-link:hover::after,
+    .nav-link.active::after {
+        right: 80%;
+    }
+
+    .nav-item {
+        display: block;
+
+        width: 100%;
+    }
+
+    .dropdown-toggle {
+        display: flex;
+
+        justify-content: space-between;
+        align-items: center;
+
+        width: 100%;
+
+        text-align: left;
+
+        padding: 12px 4px;
+
+        font-size: 14px;
+    }
+
+    .dropdown-menu {
+        position: static;
+
+        display: none;
+
+        opacity: 1;
+        visibility: visible;
+
+        transform: none;
+
+        box-shadow: none;
+
+        border: 0;
+
+        border-radius: 8px;
+
+        background: #f4f8fd;
+
+        padding: 5px 8px;
+
+        margin: 0 0 7px;
+
+        min-width: 0;
+    }
+
+    .has-dropdown:hover .dropdown-menu {
+        display: none;
+    }
+
+    .has-dropdown.open .dropdown-menu,
+    .has-dropdown:focus-within .dropdown-menu {
+        display: block;
+    }
+
+    .dropdown-menu a {
+        padding: 10px 12px;
+
+        font-size: 13px;
+    }
+
+    .nav-contact {
+        justify-content: center;
+
+        margin-top: 8px;
+
+        padding: 12px;
+
+        font-size: 13px;
+    }
+
+
+    /* ---------------------------------------------
+       HERO MÓVIL
+    --------------------------------------------- */
+
+    .hero {
+        min-height: 490px;
+
+        align-items: flex-end;
+    }
+
+    .hero-slide {
+        background-position: 61% center;
+    }
+
+    .hero-shade {
+        background:
+            linear-gradient(
+                0deg,
+                rgba(4,32,62,.97) 0%,
+                rgba(4,37,69,.91) 40%,
+                rgba(5,43,78,.48) 72%,
+                rgba(5,43,78,.25) 100%
+            );
+    }
+
+    .hero-content {
+        padding-top: 100px;
+
+        padding-bottom: 58px;
+    }
+
+    .hero h1 {
+        font-size: clamp(34px, 9vw, 48px);
+
+        max-width: 520px;
+    }
+
+    .hero-copy {
+        font-size: 14px;
+
+        max-width: 470px;
+    }
+
+    .hero-indicators {
+        left: 24px;
+
+        bottom: 18px;
+    }
+
+
+    /* ---------------------------------------------
+       ESPACIADO GENERAL
+    --------------------------------------------- */
+
+    .section-pad {
+        padding: 35px 0;
+    }
+
+    .section-heading {
+        grid-template-columns: 1fr;
+
+        gap: 13px;
+
+        margin-bottom: 25px;
+    }
+
+    .section-heading h2 {
+        font-size: 28px;
+    }
+
+    .heading-copy {
+        border-left: 0;
+
+        padding-left: 0;
+
+        font-size: 13px;
+    }
+
+
+    /* ---------------------------------------------
+       MODELO DE TRABAJO
+    --------------------------------------------- */
+
+    .process-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        gap: 15px;
+    }
+
+    .process-card {
+        padding: 17px 10px 18px;
+
+        min-width: 0;
+    }
+
+    .process-card h3 {
+        font-size: 12px;
+    }
+
+    .process-card p {
+        font-size: 12px;
+    }
+
+
+    /* ---------------------------------------------
+       SERVICIOS
+    --------------------------------------------- */
+
+    .services-grid {
+        grid-template-columns: 1fr;
+
+        gap: 17px;
+    }
+
+    .service-card {
+        grid-template-columns: .85fr 1.15fr;
+
+        min-height: 180px;
+    }
+
+    .service-image {
+        min-height: 180px;
+    }
+
+    .service-content {
+        padding: 17px;
+    }
+
+    .service-content h3 {
+        font-size: 15px;
+    }
+
+    .service-content p:not(.service-number) {
+        font-size: 12px;
+    }
+
+
+    /* ---------------------------------------------
+       POR QUÉ ELEGIRNOS
+    --------------------------------------------- */
+
+    .values-grid {
+        grid-template-columns: 1fr;
+
+        gap: 15px;
+    }
+
+    .value-card {
+        padding: 21px;
+    }
+
+    .value-icon {
+        width: 54px;
+        height: 54px;
+
+        margin-bottom: 13px;
+    }
+
+    .value-card h3 {
+        font-size: 16px;
+    }
+
+    .value-detail-grid {
+        grid-template-columns: 1fr;
+
+        gap: 15px;
+
+        margin-top: 20px;
+    }
+
+    .value-detail {
+        padding: 22px;
+    }
+
+
+    /* ---------------------------------------------
+       INFORMACIÓN EMPRESARIAL
+    --------------------------------------------- */
+
+    .information-section {
+        padding-top: 35px;
+        padding-bottom: 38px;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+
+        gap: 22px;
+    }
+
+    .about-photo {
+        aspect-ratio: 1.8 / 1;
+    }
+
+    .about-copy h2 {
+        font-size: 28px;
+    }
+
+    .corporate-grid {
+        grid-template-columns: 1fr;
+
+        gap: 16px;
+
+        margin-top: 25px;
+    }
+
+    .corporate-card {
+        padding: 23px;
+    }
+
+
+    /* ---------------------------------------------
+       PIE DE PÁGINA
+    --------------------------------------------- */
+
+    .site-footer {
+        padding-top: 29px;
+    }
+
+    .footer-main {
+        grid-template-columns: 1fr 1fr;
+
+        gap: 25px 18px;
+    }
+
+    .footer-brand-column {
+        grid-column: 1 / -1;
+    }
+
+    .footer-bottom p {
+        text-align: left;
+
+        line-height: 1.6;
+    }
+
+
+    /* ---------------------------------------------
+       WHATSAPP
+    --------------------------------------------- */
+
+    .whatsapp-float {
+        right: 15px;
+
+        bottom: 15px;
+
+        padding: 12px 15px;
+    }
+
+    .whatsapp-float svg {
+        width: 23px;
+        height: 23px;
+    }
+
+    .whatsapp-float span {
+        font-size: 12px;
+    }
+
+
+    /* ---------------------------------------------
+       TOAST
+    --------------------------------------------- */
+
+    .toast {
+        width: calc(100% - 32px);
+
+        text-align: center;
+    }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE: MÓVILES ESTRECHOS
+   HASTA 420 PX
+========================================================= */
+
+@media (max-width: 420px) {
+
+    .container {
+        width: calc(100% - 36px);
+    }
+
+    .nav-wrap {
+        width: calc(100% - 24px);
+    }
+
+    .brand {
+        flex: 0 1 205px;
+
+        width: 205px;
+
+        max-width: calc(100% - 55px);
+    }
+
+    .hero {
+        min-height: 500px;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .hero-copy {
+        font-size: 13px;
+    }
+
+    .primary-cta {
+        gap: 12px;
+    }
+
+
+    /* Proceso */
+
+    .process-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        gap: 12px;
+    }
+
+    .process-card {
+        padding: 15px 8px;
+    }
+
+    .process-icon {
+        width: 62px;
+        height: 62px;
+    }
+
+    .process-icon svg {
+        width: 34px;
+        height: 34px;
+    }
+
+    .process-card h3 {
+        font-size: 11px;
+    }
+
+    .process-card p {
+        font-size: 11px;
+    }
+
+
+    /* Servicios */
+
+    .service-card {
+        grid-template-columns: 1fr;
+    }
+
+    .service-image {
+        min-height: 165px;
+    }
+
+    .service-content {
+        padding: 18px;
+    }
+
+
+    /* Propuesta de valor */
+
+    .value-card {
+        padding: 19px;
+    }
+
+    .value-detail {
+        padding: 19px;
+    }
+
+
+    /* Información empresarial */
+
+    .about-copy h2 {
+        font-size: 26px;
+    }
+
+    .corporate-card {
+        padding: 20px;
+    }
+
+
+    /* Footer */
+
+    .footer-main {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-brand-column {
+        grid-column: auto;
+    }
+
+    .footer-column {
+        gap: 8px;
+    }
+
+
+    /* WhatsApp */
+
+    .whatsapp-float {
+        right: 12px;
+        bottom: 12px;
+
+        padding: 11px 13px;
+    }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE: PANTALLAS MUY ESTRECHAS
+   HASTA 350 PX
+========================================================= */
+
+@media (max-width: 350px) {
+
+    .brand {
+        flex: 0 1 185px;
+
+        width: 185px;
+    }
+
+    .hero h1 {
+        font-size: 31px;
+    }
+
+    .process-card h3 {
+        font-size: 10px;
+    }
+
+    .process-card p {
+        font-size: 10px;
+    }
+
+    .service-content h3 {
+        font-size: 14px;
+    }
+
+}
+
+
+/* =========================================================
+   16. ACCESIBILIDAD
+   Respeta la preferencia de movimiento reducido.
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+
+        transition: none !important;
+
+        animation: none !important;
+    }
+
+}
+
+
+/* ==========================================
+   CONTACTO Y FORMULARIO DE CORREO
+   GLOBAL NEXUS DUO
+========================================== */
+
+.email-contact-section {
+    padding: 65px 0 70px;
+    background: linear-gradient(
+        135deg,
+        #f2f8ff 0%,
+        #ffffff 55%,
+        #edf6ff 100%
+    );
+}
+
+/* ENCABEZADO */
+
+.email-contact-heading {
+    max-width: 680px;
+    margin: 0 auto 42px;
+    text-align: center;
+}
+
+.email-contact-heading .eyebrow {
+    margin-bottom: 10px;
+}
+
+.email-contact-heading h2 {
+    margin: 0 0 13px;
+    color: var(--navy);
+    font-size: clamp(27px, 3vw, 37px);
+    line-height: 1.18;
+    letter-spacing: -0.035em;
+    font-weight: 800;
+}
+
+.email-contact-heading > p:last-child {
+    max-width: 590px;
+    margin: 0 auto;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.75;
+}
+
+/* DISTRIBUCIÓN PRINCIPAL */
+
+.email-contact-grid {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 35px;
+    align-items: stretch;
+}
+
+/* INFORMACIÓN DE CONTACTO */
+
+.email-contact-info {
+    padding: 35px 28px;
+    border-radius: 12px;
+    background: var(--navy);
+    color: var(--white);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.email-contact-info h3 {
+    margin: 0 0 12px;
+    color: var(--white);
+    font-size: 23px;
+    font-weight: 750;
+    letter-spacing: -0.025em;
+}
+
+.email-contact-info > p {
+    margin: 0 0 30px;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.email-contact-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 17px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.email-contact-icon {
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+    color: var(--sky);
+    font-size: 20px;
+}
+
+.email-contact-item h4 {
+    margin: 0 0 5px;
+    color: var(--white);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.email-contact-item a {
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 12px;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    transition: color 0.2s ease;
+}
+
+.email-contact-item a:hover {
+    color: var(--sky);
+}
+
+/* CONTENEDOR DEL FORMULARIO */
+
+.email-form-wrapper {
+    padding: 34px;
+    border: 1px solid rgba(22, 75, 125, 0.09);
+    border-radius: 12px;
+    background: var(--white);
+    box-shadow: var(--shadow);
+}
+
+.email-form-wrapper h3 {
+    margin: 0 0 7px;
+    color: var(--navy);
+    font-size: 22px;
+    font-weight: 750;
+    letter-spacing: -0.025em;
+}
+
+.email-form-description {
+    margin: 0 0 25px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* FILAS Y CAMPOS */
+
+.email-form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.email-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 18px;
+    min-width: 0;
+}
+
+.email-form-group label {
+    color: #21466f;
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.email-form-group input,
+.email-form-group select,
+.email-form-group textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 13px;
+    border: 1px solid #d8e4f0;
+    border-radius: 7px;
+    outline: none;
+    background: #fbfdff;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 12px;
+    line-height: 1.5;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+}
+
+.email-form-group input,
+.email-form-group select {
+    min-height: 44px;
+}
+
+.email-form-group textarea {
+    min-height: 125px;
+    resize: vertical;
+}
+
+.email-form-group input::placeholder,
+.email-form-group textarea::placeholder {
+    color: #91a3b7;
+}
+
+.email-form-group select {
+    cursor: pointer;
+}
+
+.email-form-group input:focus,
+.email-form-group select:focus,
+.email-form-group textarea:focus {
+    border-color: var(--blue);
+    background: var(--white);
+    box-shadow: 0 0 0 3px rgba(22, 122, 192, 0.10);
+}
+
+/* CONSENTIMIENTO */
+
+.email-consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 0 0 20px;
+}
+
+.email-consent input {
+    width: 16px;
+    height: 16px;
+    flex: 0 0 16px;
+    margin-top: 2px;
+    accent-color: var(--blue);
+    cursor: pointer;
+}
+
+.email-consent label {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.6;
+    cursor: pointer;
+}
+
+/* CAMPO HONEYPOT */
+
+.email-honeypot {
+    position: absolute !important;
+    left: -9999px !important;
+    width: 1px !important;
+    height: 1px !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+/* BOTÓN DE ENVÍO */
+
+.email-submit-button {
+    width: 100%;
+    min-height: 47px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 7px;
+    background: var(--navy);
+    color: var(--white);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.email-submit-button > span:last-child {
+    font-size: 18px;
+    transition: transform 0.2s ease;
+}
+
+.email-submit-button:hover:not(:disabled) {
+    background: var(--blue);
+    box-shadow: 0 7px 18px rgba(8, 54, 107, 0.16);
+    transform: translateY(-2px);
+}
+
+.email-submit-button:hover:not(:disabled) > span:last-child {
+    transform: translateX(4px);
+}
+
+.email-submit-button:disabled {
+    opacity: 0.7;
+    cursor: wait;
+    transform: none;
+}
+
+/* MENSAJE DE ESTADO Y ERRORES */
+
+.email-form-status {
+    margin: 0 0 15px;
+    padding: 11px 13px;
+    border-radius: 7px;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.email-form-status.error {
+    border: 1px solid #f1c6c6;
+    background: #fff4f4;
+    color: #a52a2a;
+}
+
+.email-form-status.success {
+    border: 1px solid #b9dfc7;
+    background: #f0faf3;
+    color: #21683b;
+}
+
+/* NOTA INFORMATIVA */
+
+.email-form-note {
+    margin: 14px 0 0;
+    color: #8293a7;
+    font-size: 10px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+/* ==========================================
+   CONFIRMACIÓN DE ENVÍO
+========================================== */
+
+.email-success-message {
+    padding: 30px 12px;
+    text-align: center;
+}
+
+.email-success-icon {
+    width: 66px;
+    height: 66px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: #e8f7ed;
+    color: #25864a;
+    font-size: 34px;
+    font-weight: 700;
+}
+
+.email-success-message h3 {
+    margin: 0 0 12px;
+    color: var(--navy);
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.email-success-message p {
+    max-width: 430px;
+    margin: 0 auto 23px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.email-reset-button {
+    padding: 11px 20px;
+    border: 1px solid var(--navy);
+    border-radius: 7px;
+    background: transparent;
+    color: var(--navy);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition:
+        color 0.2s ease,
+        background 0.2s ease;
+}
+
+.email-reset-button:hover {
+    background: var(--navy);
+    color: var(--white);
+}
+
+/* OCULTAR ELEMENTOS */
+
+.email-contact-section [hidden] {
+    display: none !important;
+}
+
+/* ==========================================
+   RESPONSIVE: TABLETS
+========================================== */
+
+@media (max-width: 900px) {
+
+    .email-contact-section {
+        padding: 55px 0;
+    }
+
+    .email-contact-grid {
+        grid-template-columns: 0.85fr 1.15fr;
+        gap: 20px;
+    }
+
+    .email-contact-info {
+        padding: 28px 22px;
+    }
+
+    .email-form-wrapper {
+        padding: 27px 23px;
+    }
+
+    .email-form-row {
+        gap: 12px;
+    }
+
+}
+
+/* ==========================================
+   RESPONSIVE: MÓVILES
+========================================== */
+
+@media (max-width: 700px) {
+
+    .email-contact-section {
+        padding: 42px 0;
+    }
+
+    .email-contact-heading {
+        margin-bottom: 28px;
+    }
+
+    .email-contact-heading h2 {
+        font-size: 28px;
+    }
+
+    .email-contact-heading > p:last-child {
+        font-size: 13px;
+    }
+
+    .email-contact-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .email-contact-info {
+        padding: 26px 23px;
+    }
+
+    .email-contact-info h3 {
+        font-size: 21px;
+    }
+
+    .email-contact-info > p {
+        margin-bottom: 18px;
+    }
+
+    .email-contact-item {
+        padding: 14px 0;
+    }
+
+    .email-form-wrapper {
+        padding: 26px 21px;
+    }
+
+    .email-form-wrapper h3 {
+        font-size: 21px;
+    }
+
+}
+
+/* ==========================================
+   RESPONSIVE: MÓVILES PEQUEÑOS
+========================================== */
+
+@media (max-width: 420px) {
+
+    .email-contact-heading h2 {
+        font-size: 25px;
+    }
+
+    .email-form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .email-form-wrapper {
+        padding: 23px 17px;
+    }
+
+    .email-contact-info {
+        padding: 24px 19px;
+    }
+
+}
+
+/* ==========================================
+   ACCESIBILIDAD: MOVIMIENTO REDUCIDO
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .email-contact-item a,
+    .email-form-group input,
+    .email-form-group select,
+    .email-form-group textarea,
+    .email-submit-button,
+    .email-submit-button > span:last-child,
+    .email-reset-button {
+        transition: none;
+    }
+
+}
+
+
+/* =====================================================
+   TAMAÑO DEL LOGO EN LA BARRA DE NAVEGACIÓN
+   Para agrandarlo o reducirlo, cambia max-height.
+   La barra mide 72px (PC), 68px (tablet) y 66px (celular).
+====================================================== */
+
+.brand img {
+    max-height: 58px;
+}
+
+@media (max-width: 900px) {
+    .brand img {
+        max-height: 52px;
+    }
+}
+
+@media (max-width: 700px) {
+    .brand img {
+        max-height: 52px;
+    }
+}
